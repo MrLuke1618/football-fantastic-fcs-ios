@@ -1,8 +1,7 @@
 default_platform(:ios)
 
 platform :ios do
-  desc "Create/fetch signing assets via App Store Connect API Key, build, and upload to TestFlight"
-  lane :beta do
+  private_lane :prepare_and_build do
     setup_ci
 
     api_key = app_store_connect_api_key(
@@ -61,9 +60,34 @@ platform :ios do
       }
     )
 
+    api_key
+  end
+
+  desc "Build, sign via App Store Connect API Key, and upload to TestFlight"
+  lane :beta do
+    api_key = prepare_and_build
+
     upload_to_testflight(
       api_key: api_key,
       skip_waiting_for_build_processing: true
+    )
+  end
+
+  desc "Build, sign, upload to App Store Connect, and submit for public App Store review"
+  lane :release do
+    api_key = prepare_and_build
+
+    upload_to_app_store(
+      api_key: api_key,
+      skip_metadata: true,
+      skip_screenshots: true,
+      submit_for_review: true,
+      automatic_release: false,
+      force: true,
+      precheck_include_in_app_purchases: false,
+      submission_information: {
+        add_id_info_uses_idfa: false
+      }
     )
   end
 end
