@@ -4,60 +4,85 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Football: Fantastic FCs — Privacy Policy</title>
-    <style>
-      body {
-        margin: 0;
-        padding: 32px 16px;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: #050a14;
-        color: #e2e8f0;
-        line-height: 1.6;
-      }
-      .card {
-        max-width: 760px;
-        margin: 0 auto;
-        background: #0f172a;
-        border: 1px solid rgba(16, 185, 129, 0.38);
-        border-radius: 18px;
-        padding: 28px;
-      }
-      h1 { color: #fbbf24; margin-top: 0; }
-      h2 { color: #34d399; font-size: 18px; margin-top: 22px; }
-      a { color: #38bdf8; }
-      .nav { margin-bottom: 14px; font-size: 14px; }
-      .footer { margin-top: 28px; font-size: 13px; color: #94a3b8; }
-    </style>
+    <link rel="stylesheet" href="./stadium-console.css" />
   </head>
   <body>
-    <main class="card">
-      <div class="nav"><a href="./index.html">← Back to Showcase</a> • <a href="./support.html">Support</a></div>
-      <h1>Privacy Policy</h1>
-      <p><strong>Effective Date:</strong> 2026 • <strong>App:</strong> Football: Fantastic FCs</p>
-      <p>
-        <strong>Football: Fantastic FCs</strong> is an offline-playable, single-player game developed by Hoàng Cao Minh (MrLuke1618).
-      </p>
+    <div class="console-shell">
+      <header class="hud-header">
+        <div class="hud-brand">
+          <img class="hud-crest" src="./assets/premier_division_shield.png" alt="Football Fantastic FCs Crest" />
+          <div class="hud-title-group">
+            <h1 class="hud-title">FOOTBALL: FANTASTIC FCs</h1>
+            <span class="hud-sub">iOS EDITION • OFFLINE SINGLE-PLAYER</span>
+          </div>
+        </div>
+        <nav class="hud-nav" aria-label="Console Navigation">
+          <a class="hud-tab" href="./index.html" data-guide-tip="Return to the main game showcase.">01. SHOWCASE</a>
+          <a class="hud-tab" href="./support.html" data-guide-tip="Player manual, ? Guide Mode help, save slot FAQ, and direct email support.">02. PLAYER SUPPORT</a>
+          <a class="hud-tab is-active" href="./privacy.html" data-guide-tip="Read our offline-first iOS App Store privacy policy.">03. PRIVACY POLICY</a>
+          <a class="hud-pill hud-pill-yt" href="https://www.youtube.com/@luke1618gamer" target="_blank" rel="noopener" data-guide-tip="Watch devlogs and gameplay on YouTube (@luke1618gamer).">YouTube (@luke1618gamer)</a>
+          <a class="hud-pill hud-pill-mail" href="mailto:byebye1618@gmail.com" data-guide-tip="Email developer support directly at byebye1618@gmail.com.">byebye1618@gmail.com</a>
+        </nav>
+      </header>
 
-      <h2>1. No Account &amp; No Personal Data Collection</h2>
-      <p>
-        The game requires no account sign-in or registration. We do not collect, store, or sell your name, email address, location, or personal profile on any developer server.
-      </p>
+      <section class="pitch-stage-wrap">
+        <div class="pitch-controls-row">
+          <div class="pitch-btn-group">
+            <button type="button" class="pitch-btn is-active" data-pitch-mode="freekick">⚡ Curl Free Kick</button>
+            <button type="button" class="pitch-btn" data-pitch-mode="dance">💃 50/50 Jukebox Dance</button>
+            <button type="button" class="pitch-btn" data-pitch-mode="tactics">📋 Cycle Tactics</button>
+          </div>
+          <span id="pitch-status-text" class="pitch-status">⚡ Curl Free Kick: Top-bins curve over a 4-man wall!</span>
+        </div>
+        <canvas id="stadium-pitch-canvas" class="pitch-canvas"></canvas>
+      </section>
 
-      <h2>2. On-Device Save Storage</h2>
-      <p>
-        All 50 career profiles, tactical presets, unlocked celebrations, and audio preferences are saved locally on your iOS device via standard local storage (<code>UserDefaults</code>).
-      </p>
+      <main class="console-body">
+        <section class="hero-banner">
+          <div>
+            <h2>Privacy Policy (Effective 2026)</h2>
+            <p>
+              Football: Fantastic FCs is an offline-playable, single-player game developed by Hoàng Cao Minh (MrLuke1618). We respect your privacy and collect zero personal account data.
+            </p>
+          </div>
+          <div class="action-row">
+            <a class="action-btn" href="mailto:byebye1618@gmail.com?subject=Privacy%20Inquiry%20-%20Football%20Fantastic%20FCs">Privacy Contact</a>
+          </div>
+        </section>
 
-      <h2>3. Optional Advertising &amp; Tracking</h2>
-      <p>
-        Where optional in-game ads are enabled (excluding EEA/UK storefronts), iOS App Tracking Transparency (ATT) prompts you before any advertising identifier is accessed. You can revoke or change tracking permission anytime in iOS <em>Settings → Privacy &amp; Security → Tracking</em>.
-      </p>
+        <section class="grid-cards">
+          <article class="game-card">
+            <h3>1. No Account &amp; Zero Personal Data</h3>
+            <p>No sign-in or registration is required. We do not collect, store, or sell your name, email, location, or personal profile on any developer server.</p>
+          </article>
+          <article class="game-card">
+            <h3>2. On-Device Save Storage</h3>
+            <p>All 50 career profiles, tactical presets, unlocked celebrations, and audio preferences are stored strictly on your iPhone via iOS <code>UserDefaults</code>.</p>
+          </article>
+          <article class="game-card">
+            <h3>3. Optional Ads &amp; ATT</h3>
+            <p>Where optional AdMob ads are enabled outside the EEA/UK, iOS App Tracking Transparency (ATT) asks permission first, or serves non-personalized ads if declined.</p>
+          </article>
+          <article class="game-card">
+            <h3>4. Privacy Contact</h3>
+            <p>Questions about this Privacy Policy can be sent anytime to <a href="mailto:byebye1618@gmail.com" style="color:#38bdf8;">byebye1618@gmail.com</a>.</p>
+          </article>
+        </section>
+      </main>
 
-      <h2>4. Contact</h2>
-      <p>
-        Privacy inquiries may be submitted via <a href="https://github.com/MrLuke1618/football-fantastic-fcs-ios/issues">MrLuke1618/football-fantastic-fcs-ios/issues</a>.
-      </p>
-
-      <div class="footer">@2026 Developed by MrLuke1618 (Hoàng Cao Minh).</div>
-    </main>
+      <footer class="guide-bar">
+        <div class="guide-left">
+          <span class="guide-badge">GUIDE</span>
+          <span id="console-guide-text" class="guide-text">Offline-first privacy: all 50 save slots stay on your iPhone.</span>
+        </div>
+        <div class="guide-right">
+          <span>@2026 Developed by MrLuke1618 (Hoàng Cao Minh)</span>
+          <a href="./index.html">Showcase</a>
+          <a href="./support.html">Support</a>
+          <a href="mailto:byebye1618@gmail.com">byebye1618@gmail.com</a>
+        </div>
+      </footer>
+    </div>
+    <script src="./stickman-pitch.js"></script>
   </body>
 </html>

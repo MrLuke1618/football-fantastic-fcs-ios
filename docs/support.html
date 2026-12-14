@@ -4,53 +4,93 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Football: Fantastic FCs — Player Support</title>
-    <style>
-      body {
-        margin: 0;
-        padding: 32px 16px;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: #050a14;
-        color: #e2e8f0;
-        line-height: 1.6;
-      }
-      .card {
-        max-width: 760px;
-        margin: 0 auto;
-        background: #0f172a;
-        border: 1px solid rgba(16, 185, 129, 0.38);
-        border-radius: 18px;
-        padding: 28px;
-      }
-      h1 { color: #fbbf24; margin-top: 0; }
-      h2 { color: #34d399; font-size: 18px; margin-top: 22px; }
-      a { color: #38bdf8; }
-      .nav { margin-bottom: 14px; font-size: 14px; }
-      .footer { margin-top: 28px; font-size: 13px; color: #94a3b8; }
-    </style>
+    <link rel="stylesheet" href="./stadium-console.css" />
   </head>
   <body>
-    <main class="card">
-      <div class="nav"><a href="./index.html">← Back to Showcase</a> • <a href="./privacy.html">Privacy Policy</a></div>
-      <h1>Player Support &amp; FAQ</h1>
-      <p>
-        Need help with <strong>Football: Fantastic FCs</strong> on iOS? Review the FAQ below or open a support ticket with the developer.
-      </p>
+    <div class="console-shell">
+      <header class="hud-header">
+        <div class="hud-brand">
+          <img class="hud-crest" src="./assets/premier_division_shield.png" alt="Football Fantastic FCs Crest" />
+          <div class="hud-title-group">
+            <h1 class="hud-title">FOOTBALL: FANTASTIC FCs</h1>
+            <span class="hud-sub">iOS EDITION • OFFLINE SINGLE-PLAYER</span>
+          </div>
+        </div>
+        <nav class="hud-nav" aria-label="Console Navigation">
+          <a class="hud-tab" href="./index.html" data-guide-tip="Return to the main game showcase.">01. SHOWCASE</a>
+          <a class="hud-tab is-active" href="./support.html" data-guide-tip="Player manual, ? Guide Mode help, save slot FAQ, and direct email support.">02. PLAYER SUPPORT</a>
+          <a class="hud-tab" href="./privacy.html" data-guide-tip="Read our offline-first iOS App Store privacy policy.">03. PRIVACY POLICY</a>
+          <a class="hud-pill hud-pill-yt" href="https://www.youtube.com/@luke1618gamer" target="_blank" rel="noopener" data-guide-tip="Watch devlogs and gameplay on YouTube (@luke1618gamer).">YouTube (@luke1618gamer)</a>
+          <a class="hud-pill hud-pill-mail" href="mailto:byebye1618@gmail.com" data-guide-tip="Email developer support directly at byebye1618@gmail.com.">byebye1618@gmail.com</a>
+        </nav>
+      </header>
 
-      <h2>Frequently Asked Questions</h2>
-      <ul>
-        <li><strong>Controls &amp; ? Guide Mode:</strong> Tap the <strong>?</strong> button in the top header bar (or long-press any button for 300ms) to preview what any control does in the bottom GUIDE bar without triggering it.</li>
-        <li><strong>Audio &amp; Stadium Jukebox:</strong> Open <em>Menu → Settings → Audio &amp; Voice Mixer</em> or <em>08. Jukebox</em> to adjust BGM, SFX, and commentary volume.</li>
-        <li><strong>Save Data &amp; Reset:</strong> Up to 50 career slots are stored locally on your iPhone. Visit <em>Menu → Settings → Save Profiles</em> to switch, duplicate, or clear any slot.</li>
-        <li><strong>Device Compatibility:</strong> Designed for iOS 16.0+ in Landscape orientation across iPhone SE/8 through iPhone 17 Pro Max, plus MFi/Bluetooth gamepads.</li>
-      </ul>
+      <section class="pitch-stage-wrap">
+        <div class="pitch-controls-row">
+          <div class="pitch-btn-group">
+            <button type="button" class="pitch-btn is-active" data-pitch-mode="freekick">⚡ Curl Free Kick</button>
+            <button type="button" class="pitch-btn" data-pitch-mode="dance">💃 50/50 Jukebox Dance</button>
+            <button type="button" class="pitch-btn" data-pitch-mode="tactics">📋 Cycle Tactics</button>
+          </div>
+          <span id="pitch-status-text" class="pitch-status">⚡ Curl Free Kick: Top-bins curve over a 4-man wall!</span>
+        </div>
+        <canvas id="stadium-pitch-canvas" class="pitch-canvas"></canvas>
+      </section>
 
-      <h2>Contact Support</h2>
-      <ul>
-        <li><strong>GitHub Support Tracker:</strong> <a href="https://github.com/MrLuke1618/football-fantastic-fcs-ios/issues">https://github.com/MrLuke1618/football-fantastic-fcs-ios/issues</a></li>
-        <li><strong>Developer:</strong> Hoàng Cao Minh (@MrLuke1618)</li>
-      </ul>
+      <main class="console-body">
+        <section class="hero-banner">
+          <div>
+            <h2>Direct Player Support &amp; iOS Manual</h2>
+            <p>
+              Need assistance with Football: Fantastic FCs on iPhone? Contact developer Hoàng Cao Minh directly or browse the quick FAQ below.
+            </p>
+          </div>
+          <div class="action-row">
+            <a class="action-btn" href="mailto:byebye1618@gmail.com?subject=Football%20Fantastic%20FCs%20iOS%20Support">Email Support Ticket</a>
+            <button type="button" id="copy-email-btn" class="action-btn secondary">Copy Email (byebye1618@gmail.com)</button>
+            <a class="action-btn secondary" href="https://github.com/MrLuke1618/football-fantastic-fcs-ios/issues" target="_blank" rel="noopener">GitHub Issues</a>
+          </div>
+        </section>
 
-      <div class="footer">@2026 Developed by MrLuke1618 (Hoàng Cao Minh).</div>
-    </main>
+        <section class="grid-cards">
+          <article class="game-card">
+            <h3>Controls &amp; ? Guide Mode</h3>
+            <p>Tap <strong>?</strong> in the top header bar (or hold any button for 300ms) to preview what any control does in the bottom GUIDE bar without triggering it.</p>
+          </article>
+          <article class="game-card">
+            <h3>Audio &amp; Stadium Jukebox</h3>
+            <p>Open <em>Menu → Settings → Audio &amp; Voice Mixer</em> or <em>08. Jukebox</em> to adjust BGM, SFX, and commentary volume.</p>
+          </article>
+          <article class="game-card">
+            <h3>50 Local Career Save Slots</h3>
+            <p>All 50 save slots are stored locally on your device. Visit <em>Menu → Settings → Save Profiles</em> to switch, duplicate, or reset any slot.</p>
+          </article>
+          <article class="game-card">
+            <h3>iOS 16.0+ &amp; Controllers</h3>
+            <p>Built for iPhone SE/8 through iPhone 17 Pro Max in Landscape orientation, with automatic MFi and Bluetooth controller support.</p>
+          </article>
+        </section>
+      </main>
+
+      <footer class="guide-bar">
+        <div class="guide-left">
+          <span class="guide-badge">GUIDE</span>
+          <span id="console-guide-text" class="guide-text">Contact byebye1618@gmail.com or open a GitHub issue for fast support.</span>
+        </div>
+        <div class="guide-right">
+          <span>@2026 Developed by MrLuke1618 (Hoàng Cao Minh)</span>
+          <a href="./index.html">Showcase</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="https://www.youtube.com/@luke1618gamer" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </footer>
+    </div>
+    <script src="./stickman-pitch.js"></script>
+    <script>
+      document.getElementById('copy-email-btn')?.addEventListener('click', function () {
+        navigator.clipboard?.writeText('byebye1618@gmail.com');
+        this.textContent = 'Copied: byebye1618@gmail.com';
+      });
+    </script>
   </body>
 </html>

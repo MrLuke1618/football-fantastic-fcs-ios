@@ -3,113 +3,99 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Football: Fantastic FCs — Official iOS Showcase</title>
-    <style>
-      :root {
-        --bg: #050a14;
-        --panel: #0f172a;
-        --emerald: #10b981;
-        --gold: #fbbf24;
-        --ink: #f8fafc;
-        --muted: #94a3b8;
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        padding: 28px 16px 48px;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.16), var(--bg) 55%);
-        color: var(--ink);
-        line-height: 1.6;
-      }
-      .wrap { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
-      .hero {
-        background: var(--panel);
-        border: 1px solid rgba(16, 185, 129, 0.4);
-        border-radius: 20px;
-        padding: 32px 24px;
-        text-align: center;
-      }
-      .badge {
-        display: inline-block;
-        padding: 4px 12px;
-        border-radius: 999px;
-        background: rgba(251, 191, 36, 0.14);
-        border: 1px solid rgba(251, 191, 36, 0.45);
-        color: var(--gold);
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 0.06em;
-      }
-      h1 { margin: 12px 0 8px; font-size: clamp(28px, 4vw, 40px); color: var(--gold); }
-      .sub { max-width: 660px; margin: 0 auto 20px; color: #cbd5e1; font-size: 16px; }
-      .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-      .btn {
-        display: inline-block;
-        padding: 10px 18px;
-        border-radius: 12px;
-        font-weight: 800;
-        font-size: 14px;
-        text-decoration: none;
-        border: 1px solid rgba(148, 163, 184, 0.35);
-        color: var(--ink);
-        background: #1e293b;
-      }
-      .btn-primary { background: var(--emerald); color: #020617; border-color: #6ee7b7; }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 14px;
-      }
-      .card {
-        background: var(--panel);
-        border: 1px solid rgba(148, 163, 184, 0.22);
-        border-radius: 16px;
-        padding: 18px;
-      }
-      .card h2 { margin: 0 0 6px; font-size: 16px; color: var(--emerald); }
-      .card p { margin: 0; font-size: 14px; color: #cbd5e1; }
-      footer { text-align: center; font-size: 13px; color: var(--muted); padding-top: 8px; }
-      footer a { color: #38bdf8; }
-    </style>
+    <title>Football: Fantastic FCs — Showcase</title>
+    <link rel="stylesheet" href="./stadium-console.css" />
   </head>
   <body>
-    <main class="wrap">
-      <section class="hero">
-        <span class="badge">IOS EDITION • OFFLINE SINGLE-PLAYER</span>
-        <h1>Football: Fantastic FCs</h1>
-        <p class="sub">
-          A fast, deep single-player football tactics, arcade, and club RPG for iPhone.
-          Draft from 398 original clubs &amp; nations, master 32 tactical systems, curl top-bins free kicks, and unlock 100 stickman goal celebrations.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="./support.html">Player Support &amp; FAQ</a>
-          <a class="btn" href="./privacy.html">Privacy Policy</a>
+    <div class="console-shell">
+      <header class="hud-header">
+        <div class="hud-brand">
+          <img class="hud-crest" src="./assets/premier_division_shield.png" alt="Football Fantastic FCs Crest" />
+          <div class="hud-title-group">
+            <h1 class="hud-title">FOOTBALL: FANTASTIC FCs</h1>
+            <span class="hud-sub">iOS EDITION • OFFLINE SINGLE-PLAYER</span>
+          </div>
         </div>
+        <nav class="hud-nav" aria-label="Console Navigation">
+          <a class="hud-tab is-active" href="./index.html" data-guide-tip="Explore all 16 club &amp; matchday modes, 32 tactical systems, and Stadium Jukebox.">01. SHOWCASE</a>
+          <a class="hud-tab" href="./support.html" data-guide-tip="Player manual, ? Guide Mode help, save slot FAQ, and direct email support.">02. PLAYER SUPPORT</a>
+          <a class="hud-tab" href="./privacy.html" data-guide-tip="Read our offline-first iOS App Store privacy policy.">03. PRIVACY POLICY</a>
+          <a class="hud-pill hud-pill-yt" href="https://www.youtube.com/@luke1618gamer" target="_blank" rel="noopener" data-guide-tip="Watch devlogs and gameplay on YouTube (@luke1618gamer).">YouTube (@luke1618gamer)</a>
+          <a class="hud-pill hud-pill-mail" href="mailto:byebye1618@gmail.com" data-guide-tip="Email developer support directly at byebye1618@gmail.com.">byebye1618@gmail.com</a>
+        </nav>
+      </header>
+
+      <section class="pitch-stage-wrap">
+        <div class="pitch-controls-row">
+          <div class="pitch-btn-group">
+            <button type="button" class="pitch-btn is-active" data-pitch-mode="freekick">⚡ Curl Free Kick</button>
+            <button type="button" class="pitch-btn" data-pitch-mode="dance">💃 50/50 Jukebox Dance</button>
+            <button type="button" class="pitch-btn" data-pitch-mode="tactics">📋 Cycle Tactics</button>
+          </div>
+          <span id="pitch-status-text" class="pitch-status">⚡ Curl Free Kick: Top-bins curve over a 4-man wall!</span>
+        </div>
+        <canvas id="stadium-pitch-canvas" class="pitch-canvas"></canvas>
       </section>
 
-      <section class="grid">
-        <article class="card">
-          <h2>16 Club &amp; Matchday Modes</h2>
-          <p>Manage Squad &amp; XI, Tactics, 32 Training Drills, 60 Transfers, Stadiums, Sponsors, World Atlas, Trophies, and Legend Career.</p>
-        </article>
-        <article class="card">
-          <h2>32 Tactical Systems &amp; 50 PlayStyles</h2>
-          <p>Pair 20 formations with 32 tactical philosophies, equip 3 PlayStyle slots per player, and deliver half-time dressing-room talks.</p>
-        </article>
-        <article class="card">
-          <h2>Stadium Jukebox &amp; 100 Dances</h2>
-          <p>Play 20 full-duration stadium anthems, reshuffle 50v50 stickman dance battles, and equip signature goal celebrations.</p>
-        </article>
-        <article class="card">
-          <h2>Offline-First &amp; Private</h2>
-          <p>Zero account sign-in required. Up to 50 local career save slots stored strictly on-device with full ? Guide Mode &amp; controller support.</p>
-        </article>
-      </section>
+      <main class="console-body">
+        <section class="hero-banner">
+          <div>
+            <h2>398 Original Clubs &amp; Nations • 16 Modes • Built for iPhone</h2>
+            <p>
+              Step onto the touchline in a fast, deep single-player football tactics, arcade, and club RPG. Draft fictional squads, curl direct free kicks, deliver half-time talks, and save up to 50 local career slots.
+            </p>
+          </div>
+          <div class="action-row">
+            <a class="action-btn" href="./support.html">Player Support</a>
+            <a class="action-btn secondary" href="https://www.youtube.com/@luke1618gamer" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
+        </section>
 
-      <footer>
-        <p>@2026 Developed by MrLuke1618 (Hoàng Cao Minh) • <a href="./support.html">Support</a> • <a href="./privacy.html">Privacy Policy</a></p>
+        <section class="grid-cards">
+          <article class="game-card">
+            <div class="game-card-head">
+              <img class="game-card-icon" src="./assets/manager_tactical_board_icon.png" alt="Tactics Icon" />
+              <h3>32 Tactical Systems &amp; 50 PlayStyles</h3>
+            </div>
+            <p>Pair 20 formations with 32 tactical philosophies, equip 3 PlayStyle slots per player, and adapt live from the dugout.</p>
+          </article>
+          <article class="game-card">
+            <div class="game-card-head">
+              <img class="game-card-icon" src="./assets/match_soccer_ball.png" alt="Match Ball Icon" />
+              <h3>Live Matchplay &amp; Free Kicks</h3>
+            </div>
+            <p>Thread through-balls, curl top-bins free kicks over 4-man walls, deliver half-time team talks, and watch 5s slow-mo goal replays.</p>
+          </article>
+          <article class="game-card">
+            <div class="game-card-head">
+              <img class="game-card-icon" src="./assets/dynasty_cup_trophy.png" alt="Trophy Icon" />
+              <h3>16 Modes, Jukebox &amp; 100 Dances</h3>
+            </div>
+            <p>Train 32 drills, scout 60 wonderkids, manage sponsors, unlock 100 stickman goal celebrations, and play 20 full stadium anthems.</p>
+          </article>
+          <article class="game-card">
+            <div class="game-card-head">
+              <img class="game-card-icon" src="./assets/premier_division_shield.png" alt="Shield Icon" />
+              <h3>? Guide Mode &amp; Offline Privacy</h3>
+            </div>
+            <p>Tap <strong>?</strong> in the header (or long-press any button for 300ms) to preview controls. Zero login required — 50 local career slots on-device.</p>
+          </article>
+        </section>
+      </main>
+
+      <footer class="guide-bar">
+        <div class="guide-left">
+          <span class="guide-badge">GUIDE</span>
+          <span id="console-guide-text" class="guide-text">Explore all 16 modes, 32 tactical systems, and interactive pitch previews above.</span>
+        </div>
+        <div class="guide-right">
+          <span>@2026 Developed by MrLuke1618 (Hoàng Cao Minh)</span>
+          <a href="./support.html">Support</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="mailto:byebye1618@gmail.com">byebye1618@gmail.com</a>
+        </div>
       </footer>
-    </main>
+    </div>
+    <script src="./stickman-pitch.js"></script>
   </body>
 </html>
