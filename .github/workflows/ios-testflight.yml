@@ -64,8 +64,8 @@ jobs:
           echo "$APP_STORE_CONNECT_API_KEY_B64" | base64 --decode > "$RUNNER_TEMP/AuthKey.p8"
           echo "$IOS_DIST_CERT_CER_B64" | base64 --decode > "$RUNNER_TEMP/ios_distribution.cer"
           echo "$IOS_DIST_PRIVATE_KEY_B64" | base64 --decode > "$RUNNER_TEMP/ios_dist_private_key.pem"
-          openssl x509 -inform DER -in "$RUNNER_TEMP/ios_distribution.cer" -out "$RUNNER_TEMP/ios_distribution.pem"
-          openssl pkcs12 -export -inkey "$RUNNER_TEMP/ios_dist_private_key.pem" -in "$RUNNER_TEMP/ios_distribution.pem" -out "$RUNNER_TEMP/ios_distribution.p12" -passout "pass:$IOS_DIST_CERT_PASSWORD"
+          /usr/bin/openssl x509 -inform DER -in "$RUNNER_TEMP/ios_distribution.cer" -out "$RUNNER_TEMP/ios_distribution.pem"
+          /usr/bin/openssl pkcs12 -export -inkey "$RUNNER_TEMP/ios_dist_private_key.pem" -in "$RUNNER_TEMP/ios_distribution.pem" -out "$RUNNER_TEMP/ios_distribution.p12" -passout "pass:$IOS_DIST_CERT_PASSWORD"
 
       - name: Run Fastlane (${{ github.event.inputs.lane || 'beta' }})
         working-directory: ios/App
