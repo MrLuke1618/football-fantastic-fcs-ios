@@ -41,12 +41,13 @@ platform :ios do
 
     profile_name = lane_context[SharedValues::SIGH_NAME]
     profile_uuid = lane_context[SharedValues::SIGH_UDID]
+    profile_file = lane_context[SharedValues::SIGH_PROFILE_PATH] || File.expand_path("~/Library/MobileDevice/Provisioning Profiles/#{profile_uuid}.mobileprovision")
     team_id = CredentialsManager::AppfileConfig.try_fetch_value(:team_id) || ENV["APPLE_TEAM_ID"]
-    if team_id.to_s.empty? && profile_path && File.exist?(profile_path)
-      cms_xml = `security cms -D -i "#{profile_path}" 2>/dev/null`
+    if team_id.to_s.empty? && profile_file && File.exist?(profile_file)
+      cms_xml = `security cms -D -i "#{profile_file}" 2>/dev/null`
       team_id = cms_xml[/<key>TeamIdentifier<\/key>\s*<array>\s*<string>([A-Z0-9]+)<\/string>/, 1].to_s
     end
-    UI.user_error!("Could not determine Apple Team ID from profile_path=#{profile_path}") if team_id.to_s.empty?
+    UI.user_error!("Could not determine Apple Team ID from profile_file=#{profile_file}") if team_id.to_s.empty?
 
     update_code_signing_settings(
       use_automatic_signing: false,
