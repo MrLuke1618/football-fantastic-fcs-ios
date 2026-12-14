@@ -36,8 +36,6 @@ platform :ios do
     profile_path = sigh(
       api_key: api_key,
       app_identifier: bundle_id,
-      adhoc: false,
-      development: false,
       force: false
     )
 
