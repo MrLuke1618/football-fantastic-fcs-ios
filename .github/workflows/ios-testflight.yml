@@ -46,7 +46,7 @@ jobs:
 
       - name: Install npm dependencies & build web bundle
         run: |
-          npm ci
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
           npm run build
 
       - name: Sync Capacitor iOS & install CocoaPods
