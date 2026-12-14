@@ -54,13 +54,18 @@ jobs:
           npx cap sync ios
           cd ios/App && pod install
 
-      - name: Decode App Store Connect .p8 key & Dist .p12 to runner temp
+      - name: Decode App Store Connect .p8 key & build macOS-native .p12
         env:
           APP_STORE_CONNECT_API_KEY_B64: ${{ secrets.APP_STORE_CONNECT_API_KEY_B64 }}
-          IOS_DIST_CERT_P12_B64: ${{ secrets.IOS_DIST_CERT_P12_B64 }}
+          IOS_DIST_CERT_CER_B64: ${{ secrets.IOS_DIST_CERT_CER_B64 }}
+          IOS_DIST_PRIVATE_KEY_B64: ${{ secrets.IOS_DIST_PRIVATE_KEY_B64 }}
+          IOS_DIST_CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
         run: |
           echo "$APP_STORE_CONNECT_API_KEY_B64" | base64 --decode > "$RUNNER_TEMP/AuthKey.p8"
-          echo "$IOS_DIST_CERT_P12_B64" | base64 --decode > "$RUNNER_TEMP/ios_distribution.p12"
+          echo "$IOS_DIST_CERT_CER_B64" | base64 --decode > "$RUNNER_TEMP/ios_distribution.cer"
+          echo "$IOS_DIST_PRIVATE_KEY_B64" | base64 --decode > "$RUNNER_TEMP/ios_dist_private_key.pem"
+          openssl x509 -inform DER -in "$RUNNER_TEMP/ios_distribution.cer" -out "$RUNNER_TEMP/ios_distribution.pem"
+          openssl pkcs12 -export -inkey "$RUNNER_TEMP/ios_dist_private_key.pem" -in "$RUNNER_TEMP/ios_distribution.pem" -out "$RUNNER_TEMP/ios_distribution.p12" -passout "pass:$IOS_DIST_CERT_PASSWORD"
 
       - name: Run Fastlane (${{ github.event.inputs.lane || 'beta' }})
         working-directory: ios/App
