@@ -11,10 +11,14 @@
       name="apple-mobile-web-app-status-bar-style"
       content="black-translucent"
     />
+    <link rel="icon" href="data:," />
     <title>Football Fantastic FCs</title>
   </head>
-  <body class="bg-slate-950 text-slate-50">
-    <div id="root"></div>
+  <body class="bg-[#050a14] text-slate-50">
+    <div id="ios-stage-viewport" class="ios-stage-viewport">
+      <div id="ios-stage-frame-host" class="ios-stage-16x9"></div>
+    </div>
+    <div id="ios-shell-root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>
 </html>

@@ -10,8 +10,29 @@ interface TouchGuideBridgeProps {
   onToggleGuideMode: () => void;
 }
 
+function dispatchGuideHover(targetEl: HTMLElement): void {
+  const guideHost =
+    (targetEl.closest('[data-guide], [data-guide-text]') as HTMLElement | null) ||
+    targetEl;
+  try {
+    guideHost.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, cancelable: true }));
+    guideHost.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, cancelable: true }));
+    guideHost.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+  } catch {
+    // Ignore environments where synthetic PointerEvent/FocusEvent constructors are restricted
+  }
+}
+
+function hasNativeGuideAttr(btn: HTMLElement): boolean {
+  return Boolean(
+    btn.closest('[data-guide], [data-guide-text]'),
+  );
+}
+
 function extractButtonGuide(btn: HTMLElement): ActiveTouchGuide {
-  const explicitGuide = btn.getAttribute('data-guide')?.trim();
+  const explicitGuide =
+    btn.getAttribute('data-guide-text')?.trim() ||
+    btn.getAttribute('data-guide')?.trim();
   const titleAttr = btn.getAttribute('title')?.trim();
   const ariaLabel = btn.getAttribute('aria-label')?.trim();
   const rawText = (btn.innerText || btn.textContent || '')
@@ -37,16 +58,18 @@ function extractButtonGuide(btn: HTMLElement): ActiveTouchGuide {
 }
 
 /**
- * Universal iOS / Touchscreen Button Guide Bridge:
- * 1) Long-press (~350ms hold) on any button shows its guide tooltip and suppresses the synthetic release click.
- * 2) When `?` Guide Mode is toggled ON, tapping any button shows its guide tooltip instead of firing its action.
- * Desktop mouse hover (`title` / `onMouseEnter`) remains completely intact.
+ * iPhone Touch Guide Bridge:
+ * 1) Long-press (~300ms hold) on any button updates the native bottom golden GUIDE bar
+ *    (via synthetic mouseover/pointerover/focusin) and suppresses the release click.
+ * 2) When `?` Guide Inspect Mode is active, tapping any button updates the native bottom
+ *    golden GUIDE bar without triggering the button's action.
+ * 3) Falls back to a compact floating card only if the button has no `data-guide` attribute.
  */
 export const TouchGuideBridge: React.FC<TouchGuideBridgeProps> = ({
   guideMode,
   onToggleGuideMode,
 }) => {
-  const [activeGuide, setActiveGuide] = useState<ActiveTouchGuide | null>(null);
+  const [fallbackGuide, setFallbackGuide] = useState<ActiveTouchGuide | null>(null);
   const guideModeRef = useRef(guideMode);
   guideModeRef.current = guideMode;
 
@@ -63,19 +86,31 @@ export const TouchGuideBridge: React.FC<TouchGuideBridgeProps> = ({
       startPosRef.current = null;
     };
 
+    const inspectElement = (btn: HTMLElement) => {
+      dispatchGuideHover(btn);
+      if (!hasNativeGuideAttr(btn)) {
+        setFallbackGuide(extractButtonGuide(btn));
+      } else {
+        setFallbackGuide(null);
+      }
+    };
+
     const handlePointerDown = (e: PointerEvent) => {
       if (e.pointerType !== 'touch') return;
       const target = e.target as HTMLElement | null;
-      const btn = target?.closest('button, [role="button"]') as HTMLElement | null;
+      const btn = target?.closest('button, [role="button"], select') as HTMLElement | null;
       if (!btn || btn.hasAttribute('data-guide-ignore')) return;
+
+      // Immediately preview in the bottom GUIDE bar on touch-start
+      dispatchGuideHover(btn);
 
       clearHold();
       startPosRef.current = { x: e.clientX, y: e.clientY };
       holdTimerRef.current = window.setTimeout(() => {
         suppressNextClickRef.current = true;
-        setActiveGuide(extractButtonGuide(btn));
+        inspectElement(btn);
         holdTimerRef.current = null;
-      }, 350);
+      }, 300);
     };
 
     const handlePointerMove = (e: PointerEvent) => {
@@ -105,11 +140,11 @@ export const TouchGuideBridge: React.FC<TouchGuideBridgeProps> = ({
       }
 
       if (guideModeRef.current) {
-        const btn = target?.closest('button, [role="button"]') as HTMLElement | null;
+        const btn = target?.closest('button, [role="button"], select') as HTMLElement | null;
         if (btn) {
           e.preventDefault();
           e.stopPropagation();
-          setActiveGuide(extractButtonGuide(btn));
+          inspectElement(btn);
         }
       }
     };
@@ -130,51 +165,46 @@ export const TouchGuideBridge: React.FC<TouchGuideBridgeProps> = ({
     };
   }, []);
 
+  if (!guideMode && !fallbackGuide) return null;
+
   return (
     <>
-      {guideMode && !activeGuide && (
+      {guideMode && (
         <div
           data-guide-ignore="true"
           style={{
-            width: 'min(92vw, 440px)',
-            bottom: 'max(16px, env(safe-area-inset-bottom))',
+            top: 'max(8px, env(safe-area-inset-top))',
+            right: 'calc(max(8px, env(safe-area-inset-right)) + 64px)',
           }}
-          className="fixed left-1/2 -translate-x-1/2 z-[110] bg-slate-900/95 border-2 border-amber-400/75 rounded-2xl px-4 py-2.5 shadow-2xl flex items-center justify-between gap-3 backdrop-blur-md">
-          <div className="min-w-0">
-            <div className="text-xs font-black text-amber-300 uppercase">
-              ? Guide Mode Active
-            </div>
-            <div className="text-[12px] text-slate-200 leading-snug">
-              Tap any button to read its guide without triggering it (or long-press ~350ms anytime).
-            </div>
-          </div>
+          className="fixed z-[125] bg-slate-900/95 border border-amber-400/80 rounded-xl px-3 py-1.5 shadow-xl flex items-center gap-2">
+          <span className="text-[11px] font-black text-amber-300 whitespace-nowrap">
+            GUIDE INSPECT: Tap any button
+          </span>
           <button
             type="button"
             data-guide-ignore="true"
             onClick={onToggleGuideMode}
-            className="min-w-[44px] min-h-[44px] px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shrink-0">
+            className="min-h-[32px] px-2 rounded-lg bg-amber-400 text-slate-950 font-black text-[11px]">
             Done
           </button>
         </div>
       )}
 
-      {activeGuide && (
+      {fallbackGuide && (
         <div
           data-guide-ignore="true"
-          onClick={() => setActiveGuide(null)}
+          onClick={() => setFallbackGuide(null)}
           style={{
             width: 'min(92vw, 440px)',
             bottom: 'max(16px, env(safe-area-inset-bottom))',
           }}
-          className="fixed left-1/2 -translate-x-1/2 z-[115] bg-slate-900/95 border-2 border-emerald-400/80 rounded-2xl p-3.5 shadow-2xl flex items-start justify-between gap-3 backdrop-blur-md cursor-pointer">
-          <div className="min-w-0 flex flex-col gap-1">
-            <span className="text-[11px] font-black uppercase tracking-wide text-emerald-300">
-              ℹ️ {activeGuide.title}
+          className="fixed left-1/2 -translate-x-1/2 z-[125] bg-slate-900/95 border-2 border-emerald-400/80 rounded-2xl p-3 shadow-2xl flex items-start justify-between gap-3 cursor-pointer">
+          <div className="min-w-0 flex flex-col gap-0.5">
+            <span className="text-[11px] font-black uppercase text-emerald-300">
+              ℹ️ {fallbackGuide.title}
             </span>
-            <p
-              style={{ fontSize: 'clamp(0.85rem, 2.2vw, 0.98rem)' }}
-              className="text-slate-100 font-semibold leading-snug break-words">
-              {activeGuide.description}
+            <p className="text-xs text-slate-100 font-semibold leading-snug">
+              {fallbackGuide.description}
             </p>
           </div>
           <button
@@ -182,10 +212,10 @@ export const TouchGuideBridge: React.FC<TouchGuideBridgeProps> = ({
             data-guide-ignore="true"
             onClick={(e) => {
               e.stopPropagation();
-              setActiveGuide(null);
+              setFallbackGuide(null);
             }}
-            aria-label="Dismiss Button Guide"
-            className="min-w-[44px] min-h-[44px] px-3 rounded-xl bg-slate-800 hover:bg-emerald-500 text-white hover:text-slate-950 font-black text-xs shrink-0 flex items-center justify-center">
+            aria-label="Dismiss Guide"
+            className="min-w-[44px] min-h-[44px] px-2.5 rounded-xl bg-slate-800 text-white font-black text-xs shrink-0">
             ✕
           </button>
         </div>
