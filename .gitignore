@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
+*.p8
+*.p12
+*.mobileprovision
+*.cer
+.env
+.env.*

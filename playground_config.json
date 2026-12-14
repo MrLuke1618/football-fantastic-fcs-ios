@@ -1,0 +1,83 @@
+{
+  "schema": [
+    {
+      "name": "matchDurationSeconds",
+      "type": "number",
+      "label": "Match Real Duration (Seconds)",
+      "default": 180,
+      "min": 45,
+      "max": 480,
+      "step": 15
+    },
+    {
+      "name": "staminaDrainRate",
+      "type": "number",
+      "label": "Player Stamina Drain Rate",
+      "default": 0.45,
+      "min": 0.1,
+      "max": 1.2,
+      "step": 0.05
+    },
+    {
+      "name": "shoutCooldownSeconds",
+      "type": "number",
+      "label": "Touchline Shout Cooldown (s)",
+      "default": 14,
+      "min": 5,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "name": "startingClubCredits",
+      "type": "number",
+      "label": "Starting Club Credits (CR)",
+      "default": 1200,
+      "min": 500,
+      "max": 5000,
+      "step": 100
+    },
+    {
+      "name": "playerBaseSpeed",
+      "type": "number",
+      "label": "Outfield Player Base Speed",
+      "default": 205,
+      "min": 140,
+      "max": 300,
+      "step": 5
+    },
+    {
+      "name": "ballShotSpeed",
+      "type": "number",
+      "label": "Ball Shot Velocity",
+      "default": 760,
+      "min": 500,
+      "max": 1050,
+      "step": 20
+    },
+    {
+      "name": "enableTrajectoryVectors",
+      "type": "boolean",
+      "label": "Show Pass & Shot Vectors",
+      "default": true
+    },
+    {
+      "name": "defaultMusicVolume",
+      "type": "number",
+      "label": "Default Music Volume",
+      "default": 0.45,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    }
+  ],
+  "values": {
+    "matchDurationSeconds": 90,
+    "staminaDrainRate": 0.45,
+    "shoutCooldownSeconds": 14,
+    "startingClubCredits": 0,
+    "playerBaseSpeed": 205,
+    "ballShotSpeed": 760,
+    "enableTrajectoryVectors": true,
+    "defaultMusicVolume": 0.45
+  }
+}

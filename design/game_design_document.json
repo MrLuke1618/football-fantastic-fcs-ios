@@ -1,0 +1,90 @@
+{
+  "title": "Football Fantastic FCs",
+  "language": [
+    "en",
+    "vi",
+    "es",
+    "pt",
+    "fr",
+    "de",
+    "it",
+    "ja",
+    "ko",
+    "zh-CN",
+    "ar",
+    "hi",
+    "ru",
+    "tr",
+    "id",
+    "th",
+    "pl",
+    "nl",
+    "sv",
+    "el",
+    "sw",
+    "fil"
+  ],
+  "hook": "Manage global football tactics and FCs",
+  "game_overview": "Football: Fantastic FCs is a single-player Sports, RPG, Arcade, and Simulation football game featuring 24 world tournaments, 398 playable teams (184 Clubs + 214 Nations), 16 Modes, 50 Mascots, Become a Legend, and 20 songs.",
+  "artstyle": "modern-vector",
+  "genre": "rpg",
+  "winning_condition": "Win the Global World Nations Cup, European Elite Club Cup, regional championships (such as the ASEAN Championship, Copa Am\u00e9rica, or AFCON), and top-flight domestic leagues in Stress-Free Casual Mode or climb the Hall-of-Fame Leaderboard in High-Score Competitive Mode.",
+  "losing_condition": "Finish at the bottom of your league table or fail to win major continental or world silverware over a multi-season managerial campaign.",
+  "player_mode": "single_player",
+  "supported_orientations": [
+    "landscape"
+  ],
+  "input_methods": [
+    "mouse",
+    "touch",
+    "keyboard",
+    "dpad"
+  ],
+  "score_options": {
+    "score_type": "points",
+    "score_order": "higher_is_better"
+  },
+  "low_end_device_support": true,
+  "mobile_playable": true,
+  "tv_playable": true,
+  "content_descriptors": [],
+  "controls": [
+    {
+      "input": "Mouse Click / Tap / Drag",
+      "action": "Select club, swap squad lineup and bench players, adjust tactical formations, and sign transfer targets."
+    },
+    {
+      "input": "1 / 2 / 3 Keys or Speed Buttons",
+      "action": "Toggle live match simulation speed between 1x, 2x, and 4x."
+    },
+    {
+      "input": "Q / W / E Keys or Touchline Shout Buttons",
+      "action": "Trigger live Touchline Shouts (Encourage, Demand More, Tighten Up) with cooldown."
+    },
+    {
+      "input": "C / Spacebar or Call for Pass Button",
+      "action": "Demand an immediate teammate pass to your Become a Legend star ('Google Playground'), or execute kicks/dives in Penalty Shootouts."
+    },
+    {
+      "input": "Arrow Keys / WASD / Virtual Touch Controls",
+      "action": "Aim directional shot or goalkeeper dive during interactive Penalty Shootout mini-games and navigate tactical menus."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Design Pillars",
+      "content": "1. Symmetrical 16-Mode (4x4) Console Dashboard, Live Pre-Match Readiness Animations & Instant 22-Language Localization: Scales across 97vw x 95dvh on desktop/ultrawide monitors and 100vw x 100dvh on phones/tablets with immediate entry, full-duration 'United Under The Lights (128 BPM)' BGM playback, live Stickman/Stadium/Mascot animations inside all 9 Pre-Match Tactical Readiness cards (plus a live Head-to-Head Tunnel & Tactical Clash stage), an integrated Credit-aware Club Advisor Chatbot ('\ud83d\udcac Advisor'), and instant 100% UI text translation across all 22 supported languages. 2. 75-Item Pro Gear Armory (25 Shirts, 25 Boots, 25 Gear) & 50 Head Coach Couture Styles: Customize every squad player and Become a Legend star ('Google Playground') across 25 Shirts, 25 Boots, 25 Accessories, and 50 PlayStyle badges with live Formation & Tactical System switching on the Squad radar. 3. Mode 16 Career Passport (50 Slots, Default 'Playground'), 398 Selectable Teams & Native Keyboard/IME Support: Manage up to 50 independent Save Profiles, pick from all 398 playable teams (184 Clubs + 214 Nations), and type names natively via OS IME or the Virtual Native Script Pad. 4. Authentic Multi-Stage 24-Tournament Engine, 24 Bespoke Luxury Cups, 50 Non-Humanoid Mascots & 20-Song Jukebox: Features Group Stages (A-L), Swiss Phases, Knockout Brackets (R32 -> Final), 50v50 Goal Celebration dance battles, and footer '@2026. Developed by MrLuke1618.'.",
+      "summary": "Core guiding principles for Football: Fantastic FCs."
+    },
+    {
+      "title": "Core Mechanics",
+      "content": "1. Live Pre-Match Readiness & Tactical/Budget Advisor Chatbot: Inspect live animations across all 9 Pre-Match Readiness pillars or the Head-to-Head Tactical Clash stage before kickoff, and ask the Club Advisor for real-time ROI advice tailored to your exact CR balance across Squad, Stadium, Mascots, Transfers, Sponsors, and Become a Legend. 2. Instant 22-Language UI Localization, 16. Career Passport (50 Profiles) & 398-Team Selector: Switch among 22 global languages with immediate reactive text translation across menus, modes, modals, match HUDs, and statistics, while managing up to 50 isolated profiles. 3. Multi-Stage Group & Knockout Tournaments, Social/Sponsor Scenarios & 24-Cup Luxury Museum: Compete across 48/36/32/24/20/18/16/10-team tournaments, 55+ FootyFeed threads, 50 Viral Scenarios, 32 Pre-Match Heat Talks, 24 Sponsor Dilemmas, and 24 bespoke championship cups.",
+      "summary": "Live Pre-Match Readiness Animations, Instant 22-Language UI Translation, Credit-Aware Club Advisor Chatbot, 75 Pro Gear Items, 50 Head Coach Styles, 16-Mode (4x4) Dashboard, 50 Save Profiles, 398 Teams, and 24 Tournaments."
+    },
+    {
+      "title": "Genre Classification",
+      "content": "Genre: Sports, RPG, Arcade, Single Player, Simulation. Combines authentic 22-player football tactics, multi-stage world tournaments, and daily Men's World Rankings (Sports & Simulation) with Become a Legend character building, 75-item gear progression, 50 Head Coach couture styles, and 50 evolving animal/spirit Mascots (RPG), fast-paced Hero Moments, Penalty Shootouts, and 20-song Jukebox dance battles (Arcade), and Stress-Free Casual plus High-Score Competitive Leaderboard modes with 50 independent Save Profiles tailored for Single Player mastery.",
+      "summary": "Multi-pillar blend of Sports, RPG, Arcade, Single Player, and Simulation."
+    }
+  ]
+}
