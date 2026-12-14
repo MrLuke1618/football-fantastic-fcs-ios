@@ -14681,6 +14681,8 @@ export function GameLogoAnimationHeader({
   onOpenWorldAtlas,
   onOpenSettings,
   onOpenHelp,
+  isTouchGuideMode,
+  onToggleTouchGuideMode,
 }: {
   dynastyScore: number;
   clubCredits: number;
@@ -14697,6 +14699,8 @@ export function GameLogoAnimationHeader({
   onOpenWorldAtlas?: () => void;
   onOpenSettings: () => void;
   onOpenHelp: () => void;
+  isTouchGuideMode?: boolean;
+  onToggleTouchGuideMode?: () => void;
 }) {
   void onOpenWorldAtlas;
   const { t } = useI18n();
@@ -14864,6 +14868,22 @@ export function GameLogoAnimationHeader({
           <Settings size={14} className="shrink-0" />
           <span>{t.settings}</span>
         </button>
+
+        {onToggleTouchGuideMode && (
+          <button
+            type="button"
+            data-guide-ignore="true"
+            onClick={onToggleTouchGuideMode}
+            title="Toggle Touch Guide Mode — Tap any button to read its explanation without activating it"
+            aria-label="Toggle Touch Guide Mode"
+            className={`min-w-[44px] min-h-[44px] ${isMobile ? '' : 'sm:min-h-[36px]'} px-2.5 rounded-lg border font-black text-xs flex items-center justify-center transition-colors shrink-0 whitespace-nowrap ${
+              isTouchGuideMode
+                ? 'bg-amber-400 border-amber-300 text-slate-950 shadow'
+                : 'bg-slate-900 hover:bg-slate-800 border-emerald-500/35 hover:border-emerald-400/70 text-amber-300'
+            }`}>
+            ?
+          </button>
+        )}
 
         <button
           type="button"

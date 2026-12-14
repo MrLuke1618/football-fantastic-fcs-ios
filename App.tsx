@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { hapticMenuTap, hapticWhistle } from './utils/nativeHaptics';
+import { TouchGuideBridge } from './utils/touchGuide';
 import {
   AdSimulationOverlay,
   initializeNativeAds,
@@ -2207,6 +2208,7 @@ export default function App() {
   });
 
   const [showSettingsModal, setShowSettingsModal] = useState<boolean>(false);
+  const [isTouchGuideMode, setIsTouchGuideMode] = useState<boolean>(false);
   const [showAdvisorModal, setShowAdvisorModal] = useState<boolean>(false);
   const [matchSpeed, setMatchSpeed] = useState<1 | 2 | 4>(1);
   const matchSpeedRef = useRef<1 | 2 | 4>(1);
@@ -12505,6 +12507,24 @@ export default function App() {
 
               <button
                 type="button"
+                data-guide-ignore="true"
+                onClick={() => {
+                  gameAudio.playCrispClick();
+                  setIsTouchGuideMode((v) => !v);
+                }}
+                title="Toggle Touch Guide Mode — Tap any button to read its explanation without activating it"
+                aria-label="Toggle Touch Guide Mode"
+                className={`min-w-[44px] ${isMobile ? 'min-h-[48px]' : 'h-9'
+                  } px-2.5 rounded-lg border font-black text-xs flex items-center justify-center transition-colors shrink-0 whitespace-nowrap ${
+                    isTouchGuideMode
+                      ? 'bg-amber-400 border-amber-300 text-slate-950 shadow'
+                      : 'bg-slate-900 hover:bg-slate-800 border-emerald-500/35 hover:border-emerald-400/70 text-amber-300'
+                  }`}>
+                ?
+              </button>
+
+              <button
+                type="button"
                 onClick={() => {
                   gameAudio.playCrispClick();
                   setIsHowToPlayOpen(true);
@@ -12869,6 +12889,11 @@ export default function App() {
                             gameAudio.playCrispClick();
                             setIsHowToPlayOpen(true);
                           }}
+                          isTouchGuideMode={isTouchGuideMode}
+                          onToggleTouchGuideMode={() => {
+                            gameAudio.playCrispClick();
+                            setIsTouchGuideMode((v) => !v);
+                          }}
                         />
 
                         {/* 2. COMPACT TEAM SELECTION & MATCH COMMAND BOX (3-Tier Console Color Hierarchy) */}
@@ -12882,9 +12907,9 @@ export default function App() {
                           );
 
                           return (
-                            <div className="bg-slate-950 border border-emerald-500/35 rounded-xl p-2 flex flex-wrap xl:flex-nowrap items-center justify-between gap-2 shrink-0">
+                            <div className="bg-slate-950 border border-emerald-500/35 rounded-xl p-2 flex flex-wrap xl:flex-nowrap items-center justify-between gap-2 shrink-0 max-w-full">
                               {/* Left: Unified Matchup Selector */}
-                              <div className="flex flex-nowrap items-center gap-1.5 min-w-0 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                              <div className="flex flex-wrap items-center gap-1.5 min-w-0 max-w-full">
                                 <select
                                   aria-label="Filter Main Menu Team Selection Pool (398 Clubs and Nations)"
                                   value={startScreenFilterMode}
@@ -12954,7 +12979,7 @@ export default function App() {
                                     variant={userKitChoice}
                                     size={16}
                                   />
-                                  <span className="text-xs font-black text-slate-100 truncate max-w-[140px]">
+                                  <span className="text-xs font-black text-slate-100 truncate max-w-[88px] sm:max-w-[140px]">
                                     {userClub.name}
                                   </span>
                                   <span className="text-[10px] font-black bg-emerald-500/20 border border-emerald-400/45 text-emerald-300 px-1.5 py-0.5 rounded whitespace-nowrap shrink-0">
@@ -12985,7 +13010,7 @@ export default function App() {
                                     variant={resolvedKits.awayVariant}
                                     size={16}
                                   />
-                                  <span className="text-xs font-bold text-slate-200 truncate max-w-[140px]">
+                                  <span className="text-xs font-bold text-slate-200 truncate max-w-[88px] sm:max-w-[140px]">
                                     {opponentClub.name}
                                   </span>
                                   <span className="text-[10px] font-bold bg-slate-800 border border-slate-600 text-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap shrink-0">
@@ -13497,11 +13522,6 @@ export default function App() {
                                 type="button"
                                 onClick={() => cycleFocusMode(1)}
                                 className={`${modeNavSizeCls} px-3 py-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl font-black text-xs shadow shrink-0 flex items-center justify-center transition-colors`}>
-                                {ui.nextMode} ▶
-                              </button>
-                            </div>
-
-                            {/* Right Side: Advisor | Language | Kick Off | Settings | Close */}
                             <div className="flex items-center gap-1.5 shrink-0">
                               <button
                                 type="button"
@@ -13511,9 +13531,7 @@ export default function App() {
                                 }}
                                 title="Open Real-Time State-Aware Club Tactical & Budget Advisor"
                                 className={`${modeNavSizeCls} px-3 py-1 bg-slate-950 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/55 rounded-xl font-black text-xs flex items-center justify-center gap-1 shadow transition-colors shrink-0 whitespace-nowrap`}>
-                                <span>
-                                  💬 {ui.askAdvisor} ({clubCredits.toLocaleString()} CR)
-                                </span>
+                                <span>💬 {ui.askAdvisor} ({clubCredits.toLocaleString()} CR)</span>
                               </button>
 
                               <InstantLanguageSelect
@@ -18525,6 +18543,10 @@ export default function App() {
       )}
 
       <AdSimulationOverlay />
+      <TouchGuideBridge
+        guideMode={isTouchGuideMode}
+        onToggleGuideMode={() => setIsTouchGuideMode((v) => !v)}
+      />
 
     </div>
     </LanguageProvider>

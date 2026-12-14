@@ -90,7 +90,7 @@ export function drawWrappedOutlinedLabel(
   const safeMaxW = Math.max(44, maxWidth);
   const safeMaxLines = Math.max(1, maxLines);
 
-  const dpr = (typeof window !== 'undefined' && window.devicePixelRatio) || 1;
+  const dpr = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 3);
   let cssScale = 1;
   if (typeof ctx.getTransform === 'function') {
     const tf = ctx.getTransform();
