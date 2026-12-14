@@ -7948,7 +7948,7 @@ export function SaveProfilesManagerPanel({
               setSelectedSlotId(Number(e.target.value));
               gameAudio.playCrispClick();
             }}
-            className="min-h-[40px] flex-1 w-full min-w-[260px] max-w-full pl-3.5 pr-8 py-1 leading-normal bg-emerald-500 text-slate-950 border-2 border-white rounded-xl text-xs sm:text-sm font-black cursor-pointer shadow">
+            className="min-h-[40px] flex-1 w-full min-w-0 max-w-full pl-3.5 pr-8 py-1 leading-normal bg-emerald-500 text-slate-950 border-2 border-white rounded-xl text-xs sm:text-sm font-black cursor-pointer shadow">
             {Array.from({length: MAX_SAVE_PROFILES}, (_, idx) => {
               const sId = idx + 1;
               const sum = registry.slots?.[sId];

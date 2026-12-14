@@ -290,8 +290,8 @@ export function Overlay({
       data-overlay-container=""
       data-playground-modal="true"
       className={`fixed inset-0 z-50 m-0 p-0 max-w-none max-h-none w-full h-full border-0 text-inherit backdrop:bg-transparent ${TONE_CLASS[tone]} overflow-y-auto touch-auto`}>
-      <div className="min-h-full flex flex-col items-center p-2 sm:p-3">
-        <div className="m-auto flex flex-col items-center justify-between w-[min(92vw,480px)] md:w-[97vw] max-w-[1840px] max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-24px)] md:h-[95dvh] md:max-h-[1040px] bg-slate-900 border-2 border-emerald-500/45 rounded-2xl p-4 sm:p-8 shadow-2xl overflow-y-auto [-webkit-overflow-scrolling:touch]">
+      <div className="min-h-full flex flex-col items-center py-2 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))]">
+        <div className="m-auto flex flex-col items-center justify-between w-[min(94vw,860px)] md:w-[min(94vw,1120px)] max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-16px)] bg-slate-900 border-2 border-emerald-500/45 rounded-2xl p-4 sm:p-6 shadow-2xl overflow-y-auto [-webkit-overflow-scrolling:touch]">
           <div className="w-full flex items-center justify-between border-b border-slate-800 pb-2 text-xs font-bold uppercase tracking-widest text-emerald-400">
             <span>Football: Fantastic FCs • 16:9 Broadcast</span>
             <span>Official Match Feed</span>

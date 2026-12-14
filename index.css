@@ -38,10 +38,31 @@ select {
 }
 
 .ios-modal-clamp {
-  width: min(92vw, 480px);
-  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+  width: min(94vw, 860px);
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+
+.ios-portrait-guard {
+  display: none;
+}
+
+@media (orientation: portrait) {
+  .ios-portrait-guard {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    background: rgba(2, 6, 23, 0.96);
+    backdrop-filter: blur(8px);
+    text-align: center;
+  }
 }
 
 @media (hover: none) and (pointer: coarse) {

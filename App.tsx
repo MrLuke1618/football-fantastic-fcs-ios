@@ -18553,6 +18553,18 @@ export default function App() {
         onToggleGuideMode={() => setIsTouchGuideMode((v) => !v)}
       />
 
+      <div className="ios-portrait-guard" role="status" aria-live="polite">
+        <div className="max-w-xs bg-slate-900 border-2 border-emerald-500/60 rounded-2xl p-5 shadow-2xl flex flex-col items-center gap-2">
+          <span className="text-3xl">📱↔️</span>
+          <h2 className="text-base font-black text-amber-300">
+            Landscape Orientation Required
+          </h2>
+          <p className="text-xs text-slate-200 leading-relaxed">
+            Rotate your device to Landscape to play Football Fantastic FCs.
+          </p>
+        </div>
+      </div>
+
     </div>
     </LanguageProvider>
   );

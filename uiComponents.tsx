@@ -13262,8 +13262,8 @@ export function ConsoleSettingsModal({
       aria-label="Game Settings and 50 Save Profiles"
       data-playground-modal="true"
       className="fixed inset-0 z-[1150] bg-slate-950 overflow-y-auto touch-auto">
-      <div className="min-h-full flex flex-col items-center px-8 py-2 sm:p-2">
-        <div className="m-auto w-full md:w-[95vw] max-w-[1440px] max-h-[94dvh] bg-slate-900 border-2 border-emerald-500/45 rounded-2xl p-3 sm:p-4 shadow-2xl flex flex-col justify-start gap-3 overflow-y-auto">
+      <div className="min-h-full flex flex-col items-center py-2 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))]">
+        <div className="m-auto w-[min(94vw,860px)] md:w-[min(94vw,1120px)] max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-16px)] bg-slate-900 border-2 border-emerald-500/45 rounded-2xl p-3 sm:p-4 shadow-2xl flex flex-col justify-start gap-2.5 overflow-y-auto [-webkit-overflow-scrolling:touch]">
           {/* Modal Top Header + Active Profile Pill */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2 shrink-0">
             <div>
@@ -13294,7 +13294,7 @@ export function ConsoleSettingsModal({
           </div>
 
           {/* 4 Settings Category Tabs */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 shrink-0">
+          <div className="grid grid-cols-2 min-[600px]:grid-cols-4 gap-2 shrink-0">
             {(
               [
                 {
@@ -13339,7 +13339,7 @@ export function ConsoleSettingsModal({
 
           {/* TAB 2: 🔊 AUDIO & VOICE — GRANULAR 0–100% SLIDERS + EXTERNAL MUSIC PRESET */}
           {activeTab === 'AUDIO' && (
-            <div className="bg-slate-950 border-2 border-emerald-500/45 rounded-2xl p-3 sm:p-4 flex flex-col justify-start gap-2.5 flex-1 min-h-0 overflow-hidden">
+            <div className="bg-slate-950 border-2 border-emerald-500/45 rounded-2xl p-3 sm:p-4 flex flex-col justify-start gap-2.5">
               {/* 1. Background Music (BGM) Volume Slider (0% - 100%) + 15% External Music Preset */}
               <div className="bg-slate-900 border border-emerald-500/45 rounded-xl p-3 flex flex-col gap-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
