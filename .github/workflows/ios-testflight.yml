@@ -1,0 +1,56 @@
+name: iOS TestFlight Build (Fastlane)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-upload:
+    name: Build & Upload iOS to TestFlight
+    runs-on: macos-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Setup Ruby & Fastlane
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+          bundler-cache: true
+          working-directory: ios/App
+
+      - name: Install npm dependencies & build web bundle
+        run: |
+          npm ci
+          npm run build
+
+      - name: Sync Capacitor iOS & install CocoaPods
+        run: |
+          npx cap sync ios
+          cd ios/App && pod install
+
+      - name: Decode App Store Connect .p8 key to runner temp
+        env:
+          APP_STORE_CONNECT_API_KEY_B64: ${{ secrets.APP_STORE_CONNECT_API_KEY_B64 }}
+        run: |
+          echo "$APP_STORE_CONNECT_API_KEY_B64" | base64 --decode > "$RUNNER_TEMP/AuthKey.p8"
+
+      - name: Build, Sign & Upload to TestFlight via Fastlane
+        working-directory: ios/App
+        env:
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_FILEPATH: ${{ runner.temp }}/AuthKey.p8
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          bundle exec fastlane beta
