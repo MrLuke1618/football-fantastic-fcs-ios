@@ -13522,6 +13522,11 @@ export default function App() {
                                 type="button"
                                 onClick={() => cycleFocusMode(1)}
                                 className={`${modeNavSizeCls} px-3 py-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl font-black text-xs shadow shrink-0 flex items-center justify-center transition-colors`}>
+                                {ui.nextMode} ▶
+                              </button>
+                            </div>
+
+                            {/* Right Side: Advisor | Language | Kick Off | Settings | Close */}
                             <div className="flex items-center gap-1.5 shrink-0">
                               <button
                                 type="button"
