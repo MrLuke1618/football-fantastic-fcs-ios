@@ -6,6 +6,8 @@ workflows:
     integrations:
       app_store_connect: codemagic
     environment:
+      groups:
+        - ios_signing
       vars:
         BUNDLE_ID: "com.footballfantastic.fcs"
         XCODE_PROJECT: "ios/App/App.xcodeproj"
