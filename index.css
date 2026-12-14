@@ -23,33 +23,25 @@ select {
   user-select: text;
 }
 
-:root {
-  --safe-x: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px), 16px);
-  --safe-top: max(env(safe-area-inset-top, 0px), 8px);
-  --safe-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
-}
-
 .ios-stage-viewport {
-  position: relative;
+  position: fixed;
+  inset: 0;
   width: 100vw;
   height: 100dvh;
-  padding: var(--safe-top) var(--safe-x) var(--safe-bottom) var(--safe-x);
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 45%, rgba(16, 185, 129, 0.16) 0%, rgba(15, 23, 42, 0.92) 58%, #050a14 100%);
+  background-color: #050a14;
 }
 
 .ios-stage-16x9 {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  top: 50%;
   width: 1280px;
   height: 720px;
-  flex-shrink: 0;
   overflow: hidden;
-  transform: scale(var(--stage-scale, 1));
+  transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
   transform-origin: center center;
   background-color: #090d16;
 }

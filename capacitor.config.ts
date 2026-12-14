@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appName: 'Football Fantastic FCs',
   webDir: 'dist',
   ios: {
-    contentInset: 'always',
+    contentInset: 'never',
     allowsLinkPreview: false,
     scrollEnabled: false,
   },

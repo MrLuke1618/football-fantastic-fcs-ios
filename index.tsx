@@ -14,27 +14,49 @@ import { AdSimulationOverlay, initializeNativeAds } from './utils/nativeAds';
 const DESIGN_WIDTH = 1280;
 const DESIGN_HEIGHT = 720;
 
+let safeProbeEl: HTMLDivElement | null = null;
+function getSafeAreaProbe(): HTMLDivElement {
+  if (!safeProbeEl) {
+    safeProbeEl = document.createElement('div');
+    safeProbeEl.style.cssText =
+      'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);';
+    document.body.appendChild(safeProbeEl);
+  }
+  return safeProbeEl;
+}
+
 function updateStageScale(): void {
-  const viewport = document.getElementById('ios-stage-viewport');
   const stage = document.getElementById('ios-stage-frame-host');
-  if (!viewport || !stage) return;
+  if (!stage) return;
 
-  const cs = window.getComputedStyle(viewport);
-  const safeX = Math.max(
-    parseFloat(cs.paddingLeft) || 0,
-    parseFloat(cs.paddingRight) || 0,
-    16,
+  const cs = window.getComputedStyle(getSafeAreaProbe());
+  let insetTop = parseFloat(cs.paddingTop) || 0;
+  let insetRight = parseFloat(cs.paddingRight) || 0;
+  let insetBottom = parseFloat(cs.paddingBottom) || 0;
+  let insetLeft = parseFloat(cs.paddingLeft) || 0;
+
+  const qaSafeX = parseFloat(
+    window.getComputedStyle(document.documentElement).getPropertyValue('--qa-safe-x'),
   );
-  const padY =
-    (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+  if (!Number.isNaN(qaSafeX) && qaSafeX > 0) {
+    insetLeft = Math.max(insetLeft, qaSafeX);
+  } else if (
+    insetLeft === 0 &&
+    insetRight === 0 &&
+    window.screen.width > window.screen.height &&
+    (window.devicePixelRatio || 1) >= 3
+  ) {
+    insetLeft = 59;
+  }
 
-  const availableWidth = Math.max(1, viewport.clientWidth - safeX * 2);
-  const availableHeight = Math.max(1, viewport.clientHeight - padY);
+  const safeX = Math.max(insetLeft, insetRight, 16);
+  const safeY = Math.max(insetTop, insetBottom, 8);
   const scale = Math.min(
-    availableWidth / DESIGN_WIDTH,
-    availableHeight / DESIGN_HEIGHT,
+    (window.innerWidth - safeX * 2) / DESIGN_WIDTH,
+    (window.innerHeight - safeY * 2) / DESIGN_HEIGHT,
   );
-  stage.style.setProperty('--stage-scale', String(scale));
+  stage.style.setProperty('--stage-scale', String(Math.max(0.1, scale)));
 }
 
 const IosShellOverlay: React.FC = () => {
