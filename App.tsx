@@ -13517,7 +13517,6 @@ export default function App() {
                               </button>
 
                               <InstantLanguageSelect
-... [truncated for diff preview]
                                 className={`${modeNavSizeCls} w-[134px] px-2 py-1 bg-slate-950 hover:bg-slate-800 border border-emerald-500/45 text-white rounded-xl font-black text-xs cursor-pointer shrink-0`}
                               />
 
