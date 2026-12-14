@@ -26,9 +26,9 @@ platform :ios do
 
     bundle_id = ENV.fetch("APP_BUNDLE_ID")
 
-    cert(
-      api_key: api_key,
-      development: false,
+    import_certificate(
+      certificate_path: ENV.fetch("IOS_DIST_CERT_P12_PATH"),
+      certificate_password: ENV.fetch("IOS_DIST_CERT_PASSWORD"),
       keychain_path: keychain_path,
       keychain_password: keychain_password
     )

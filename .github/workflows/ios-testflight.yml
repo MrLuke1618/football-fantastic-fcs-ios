@@ -54,11 +54,13 @@ jobs:
           npx cap sync ios
           cd ios/App && pod install
 
-      - name: Decode App Store Connect .p8 key to runner temp
+      - name: Decode App Store Connect .p8 key & Dist .p12 to runner temp
         env:
           APP_STORE_CONNECT_API_KEY_B64: ${{ secrets.APP_STORE_CONNECT_API_KEY_B64 }}
+          IOS_DIST_CERT_P12_B64: ${{ secrets.IOS_DIST_CERT_P12_B64 }}
         run: |
           echo "$APP_STORE_CONNECT_API_KEY_B64" | base64 --decode > "$RUNNER_TEMP/AuthKey.p8"
+          echo "$IOS_DIST_CERT_P12_B64" | base64 --decode > "$RUNNER_TEMP/ios_distribution.p12"
 
       - name: Run Fastlane (${{ github.event.inputs.lane || 'beta' }})
         working-directory: ios/App
@@ -66,6 +68,8 @@ jobs:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
           APP_STORE_CONNECT_KEY_FILEPATH: ${{ runner.temp }}/AuthKey.p8
+          IOS_DIST_CERT_P12_PATH: ${{ runner.temp }}/ios_distribution.p12
+          IOS_DIST_CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
           GITHUB_RUN_NUMBER: ${{ github.run_number }}
         run: |
           bundle exec fastlane ${{ github.event.inputs.lane || 'beta' }}
