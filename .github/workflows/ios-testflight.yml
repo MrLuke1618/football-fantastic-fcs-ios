@@ -67,6 +67,13 @@ jobs:
           /usr/bin/openssl x509 -inform DER -in "$RUNNER_TEMP/ios_distribution.cer" -out "$RUNNER_TEMP/ios_distribution.pem"
           /usr/bin/openssl pkcs12 -export -inkey "$RUNNER_TEMP/ios_dist_private_key.pem" -in "$RUNNER_TEMP/ios_distribution.pem" -out "$RUNNER_TEMP/ios_distribution.p12" -passout "pass:$IOS_DIST_CERT_PASSWORD"
 
+      # Note: Apple requires Xcode 27 / iOS 27 SDK starting April 2027 (ITMS-90725).
+      # If macos-latest defaults to an older Xcode, add maxim-lobanov/setup-xcode@v1 before this step.
+      - name: Log Xcode & iOS SDK version
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks | grep iphoneos
+
       - name: Run Fastlane (${{ github.event.inputs.lane || 'beta' }})
         working-directory: ios/App
         env:
