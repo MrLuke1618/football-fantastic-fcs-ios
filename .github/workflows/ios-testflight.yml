@@ -6,6 +6,9 @@ on:
     branches:
       - main
 
+env:
+  APP_BUNDLE_ID: "com.footballfantastic.fcs"
+
 jobs:
   build-and-upload:
     name: Build & Upload iOS to TestFlight
