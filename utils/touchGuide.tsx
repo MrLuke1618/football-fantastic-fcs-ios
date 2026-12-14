@@ -16,8 +16,11 @@ function dispatchGuideHover(targetEl: HTMLElement): void {
     targetEl;
   try {
     guideHost.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, cancelable: true }));
+    guideHost.dispatchEvent(new MouseEvent('mouseenter', { bubbles: false, cancelable: true }));
     guideHost.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, cancelable: true }));
+    guideHost.dispatchEvent(new PointerEvent('pointerenter', { bubbles: false, cancelable: true }));
     guideHost.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    guideHost.focus({ preventScroll: true });
   } catch {
     // Ignore environments where synthetic PointerEvent/FocusEvent constructors are restricted
   }
@@ -165,31 +168,17 @@ export const TouchGuideBridge: React.FC<TouchGuideBridgeProps> = ({
     };
   }, []);
 
-  if (!guideMode && !fallbackGuide) return null;
+  useEffect(() => {
+    if (guideMode) {
+      const btn = document.getElementById('ios-header-guide-btn');
+      if (btn) dispatchGuideHover(btn);
+    }
+  }, [guideMode]);
+
+  if (!fallbackGuide) return null;
 
   return (
     <>
-      {guideMode && (
-        <div
-          data-guide-ignore="true"
-          style={{
-            top: 'max(8px, env(safe-area-inset-top))',
-            right: 'calc(max(8px, env(safe-area-inset-right)) + 64px)',
-          }}
-          className="fixed z-[125] bg-slate-900/95 border border-amber-400/80 rounded-xl px-3 py-1.5 shadow-xl flex items-center gap-2">
-          <span className="text-[11px] font-black text-amber-300 whitespace-nowrap">
-            GUIDE INSPECT: Tap any button
-          </span>
-          <button
-            type="button"
-            data-guide-ignore="true"
-            onClick={onToggleGuideMode}
-            className="min-h-[32px] px-2 rounded-lg bg-amber-400 text-slate-950 font-black text-[11px]">
-            Done
-          </button>
-        </div>
-      )}
-
       {fallbackGuide && (
         <div
           data-guide-ignore="true"

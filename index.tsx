@@ -20,12 +20,15 @@ function updateStageScale(): void {
   if (!viewport || !stage) return;
 
   const cs = window.getComputedStyle(viewport);
-  const padX =
-    (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+  const safeX = Math.max(
+    parseFloat(cs.paddingLeft) || 0,
+    parseFloat(cs.paddingRight) || 0,
+    16,
+  );
   const padY =
     (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
 
-  const availableWidth = Math.max(1, viewport.clientWidth - padX);
+  const availableWidth = Math.max(1, viewport.clientWidth - safeX * 2);
   const availableHeight = Math.max(1, viewport.clientHeight - padY);
   const scale = Math.min(
     availableWidth / DESIGN_WIDTH,
@@ -34,50 +37,9 @@ function updateStageScale(): void {
   stage.style.setProperty('--stage-scale', String(scale));
 }
 
-function syncGuideModeToFrame(active: boolean): void {
-  const frame = document.getElementById('ios-game-frame') as HTMLIFrameElement | null;
-  if (!frame || !frame.contentWindow) return;
-  (frame.contentWindow as unknown as { __iosGuideMode?: boolean }).__iosGuideMode = active;
-  frame.contentWindow.postMessage({ type: 'IOS_GUIDE_MODE', active }, '*');
-}
-
 const IosShellOverlay: React.FC = () => {
-  const [guideMode, setGuideMode] = useState(false);
-
-  useEffect(() => {
-    syncGuideModeToFrame(guideMode);
-  }, [guideMode]);
-
-  useEffect(() => {
-    const onMessage = (ev: MessageEvent) => {
-      if (ev.data && ev.data.type === 'IOS_GUIDE_MODE_SYNC') {
-        setGuideMode(Boolean(ev.data.active));
-      }
-    };
-    window.addEventListener('message', onMessage);
-    return () => window.removeEventListener('message', onMessage);
-  }, []);
-
   return (
     <>
-      <button
-        type="button"
-        data-guide-ignore="true"
-        onClick={() => setGuideMode((v) => !v)}
-        aria-label="Toggle Guide Inspect Mode"
-        title="Toggle Guide Inspect Mode — Tap any button to update the bottom GUIDE bar without clicking it"
-        style={{
-          top: 'max(8px, env(safe-area-inset-top))',
-          right: 'max(8px, env(safe-area-inset-right))',
-        }}
-        className={`fixed z-[130] min-w-[44px] min-h-[44px] px-2.5 rounded-xl border-2 font-black text-xs flex items-center justify-center shadow-lg transition-colors ${
-          guideMode
-            ? 'bg-amber-400 border-white text-slate-950'
-            : 'bg-slate-900/90 hover:bg-slate-800 border-amber-400/60 text-amber-300'
-        }`}>
-        {guideMode ? '? ON' : '?'}
-      </button>
-
       <ControllerHudOverlay />
       <AdSimulationOverlay />
 
